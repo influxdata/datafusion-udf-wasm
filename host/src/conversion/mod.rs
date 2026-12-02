@@ -1,5 +1,5 @@
 //! Conversion routes from/to [WIT types](crate::bindings).
-use std::{collections::HashMap, sync::Arc};
+use std::sync::Arc;
 
 use arrow::{
     array::ArrayRef,
@@ -217,7 +217,7 @@ fn check_field(field: &Field, token: &limits::ComplexityToken) -> datafusion_com
 
 /// Check metadata complexity.
 fn check_metadata(
-    md: &HashMap<String, String>,
+    md: &arrow::datatypes::Metadata,
     token: &limits::ComplexityToken,
 ) -> datafusion_common::Result<()> {
     let token = token.sub()?;
