@@ -23,6 +23,14 @@ ignore = [
   "RUSTSEC-2026-0391",  # https://rustsec.org/advisories/RUSTSEC-2026-0391
   "RUSTSEC-2026-0398",  # https://rustsec.org/advisories/RUSTSEC-2026-0398
   "RUSTSEC-2026-0403",  # https://rustsec.org/advisories/RUSTSEC-2026-0403
+  # chrono, chrono-tz and humantime are unmaintained across all versions, and
+  # no maintained releases exist. These are maintenance-only advisories. We use
+  # chrono, Arrow/DataFusion require chrono and chrono-tz, and object_store
+  # requires humantime. Remove these exceptions when we and our dependencies
+  # move to maintained alternatives.
+  "RUSTSEC-2026-0542",  # https://rustsec.org/advisories/RUSTSEC-2026-0542
+  "RUSTSEC-2026-0543",  # https://rustsec.org/advisories/RUSTSEC-2026-0543
+  "RUSTSEC-2026-0555",  # https://rustsec.org/advisories/RUSTSEC-2026-0555
 ]
 git-fetch-with-cli = true
 

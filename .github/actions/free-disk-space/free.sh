@@ -17,8 +17,6 @@ to_delete=(
   "/usr/lib/firefox"
   "/usr/lib/google-cloud-sdk"
   "/usr/lib/jvm"
-  "/usr/lib/llvm-16"
-  "/usr/lib/llvm-17"
   "/usr/local/.ghcup"
   "/usr/local/lib/android"
   "/usr/share/swift"
