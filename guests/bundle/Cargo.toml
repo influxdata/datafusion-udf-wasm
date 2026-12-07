@@ -4,6 +4,11 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+evil = ["dep:datafusion-udf-wasm-evil"]
+example = ["dep:datafusion-udf-wasm-guest"]
+python = ["dep:datafusion-udf-wasm-python"]
+
 [build-dependencies]
 # these need to be marked as build dependencies so the build script reruns whenever they change
 datafusion-udf-wasm-evil = { workspace = true, optional = true }
@@ -11,11 +16,6 @@ datafusion-udf-wasm-guest = { workspace = true, optional = true }
 datafusion-udf-wasm-python = { workspace = true, optional = true }
 # the actual build-time dependencies
 serde_json = "1.0.150"
-
-[features]
-evil = ["dep:datafusion-udf-wasm-evil"]
-example = ["dep:datafusion-udf-wasm-guest"]
-python = ["dep:datafusion-udf-wasm-python"]
 
 [lints]
 workspace = true
