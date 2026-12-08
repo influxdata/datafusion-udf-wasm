@@ -69,7 +69,7 @@ wasmtime-wasi-http = {
   ]
 }
 wasmtime-wasi-io = { version = "50.0.4", default-features = false }
-wit-bindgen = { version = "0.63", default-features = false, features = ["macros"] }
+wit-bindgen = { version = "0.64", default-features = false, features = ["macros"] }
 
 [workspace.lints.clippy]
 allow_attributes = "deny"
