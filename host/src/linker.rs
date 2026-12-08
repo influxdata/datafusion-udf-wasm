@@ -2,10 +2,10 @@
 
 use std::sync::Arc;
 
-use anyhow::{Context, Result};
 use wasmtime::{
-    Engine, Store,
+    Engine, Result, Store,
     component::{Component, HasData, Linker},
+    error::Context,
 };
 use wasmtime_wasi::{ResourceTable, WasiView};
 
@@ -23,7 +23,8 @@ pub(crate) async fn link(
 ) -> Result<Arc<Datafusion>> {
     let mut linker = Linker::new(engine);
     link_wasi_p2(&mut linker).context("link WASI p2")?;
-    wasmtime_wasi_http::add_only_http_to_linker_async(&mut linker).context("link WASI p2 HTTP")?;
+    wasmtime_wasi_http::p2::add_only_http_to_linker_async(&mut linker)
+        .context("link WASI p2 HTTP")?;
 
     let bindings = Arc::new(
         Datafusion::instantiate_async(store, component, &linker)
@@ -64,11 +65,7 @@ fn link_wasi_p2(linker: &mut Linker<WasmStateImpl>) -> Result<()> {
         linker,
         WasmStateImpl::clocks,
     )?;
-    bindings::cli::exit::add_to_linker::<WasmStateImpl, WasiCli>(
-        linker,
-        &(&options).into(),
-        WasmStateImpl::cli,
-    )?;
+    bindings::cli::exit::add_to_linker::<WasmStateImpl, WasiCli>(linker, WasmStateImpl::cli)?;
     bindings::cli::environment::add_to_linker::<WasmStateImpl, WasiCli>(
         linker,
         WasmStateImpl::cli,

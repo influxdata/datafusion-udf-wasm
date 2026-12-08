@@ -41,13 +41,13 @@ async fn test_process_id() {
 
     insta::assert_snapshot!(
         err,
-        @r"
+        @"
     call ScalarUdf::invoke_with_args
 
     stderr:
 
-    thread '<unnamed>' (1) panicked at library/std/src/sys/pal/wasip2/../wasip1/os.rs:131:5:
-    unsupported
+    thread '<unnamed>' (1) panicked at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/sys/process/unsupported.rs:336:5:
+    no pids on this platform
     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
     caused by

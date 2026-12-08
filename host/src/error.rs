@@ -33,8 +33,7 @@ impl WasmToDataFusionErrorExt for wasmtime::Error {
         //
         // Since users may want to turn error types into status codes (e.g. for gRPC / Flight), we should probably use
         // the latter option.
-        DataFusionError::External(self.reallocate_into_boxed_dyn_error_without_backtrace())
-            .context(context)
+        DataFusionError::External(self.into_boxed_dyn_error()).context(context)
     }
 }
 

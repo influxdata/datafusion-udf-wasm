@@ -16,8 +16,13 @@ use wasmtime_wasi::{ResourceTable, WasiCtx, p2::pipe::MemoryOutputPipe};
 use wasmtime_wasi_http::WasiHttpCtx;
 
 use crate::{
-    TrustedDataLimits, WasmPermissions, bindings, error::WasmToDataFusionResultExt,
-    ignore_debug::IgnoreDebug, limiter::Limiter, linker::link, state::WasmStateImpl, vfs::VfsState,
+    TrustedDataLimits, WasmPermissions, bindings,
+    error::WasmToDataFusionResultExt,
+    ignore_debug::IgnoreDebug,
+    limiter::Limiter,
+    linker::link,
+    state::{WasiStateHooks, WasmStateImpl},
+    vfs::VfsState,
 };
 
 /// Create WASM engine.
@@ -26,12 +31,11 @@ where
     F: CompilationFlagsInterface,
 {
     let mut config = wasmtime::Config::new();
-    config.async_support(true);
     config.epoch_interruption(true);
     config.memory_init_cow(true);
     // Disable backtraces for now since debug info parsing doesn't seem to work and hence error
     // messages are nondeterministic.
-    config.wasm_backtrace(false);
+    config.wasm_backtrace_max_frames(None);
 
     flags.apply(&mut config)?;
 
@@ -306,8 +310,10 @@ impl WasmComponentInstance {
             wasi_ctx: wasi_ctx_builder.build().into(),
             wasi_http_ctx: WasiHttpCtx::new(),
             resource_table: ResourceTable::new(),
-            http_validator: Arc::clone(&permissions.http),
-            io_rt,
+            wasi_hooks: WasiStateHooks {
+                http_validator: Arc::clone(&permissions.http),
+                io_rt,
+            },
         };
         let mut store = Store::new(&engine, state);
         store.epoch_deadline_callback(|_| {

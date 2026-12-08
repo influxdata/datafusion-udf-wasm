@@ -141,7 +141,7 @@ mod wit_world {
                 })
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug)]
             pub(crate) struct Error {
                 pub(crate) inner: wasip2::io::error::Error,
@@ -201,7 +201,7 @@ mod wit_world {
                 })
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug)]
             pub(crate) struct Pollable {
                 pub(crate) inner: Option<wasip2::http::types::Pollable>,
@@ -249,7 +249,7 @@ mod wit_world {
                 })
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             pub(crate) struct InputStream {
                 pub(crate) inner: Option<wasip2::http::types::InputStream>,
             }
@@ -286,7 +286,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             pub(crate) struct OutputStream {
                 pub(crate) inner: Option<wasip2::http::types::OutputStream>,
             }
@@ -323,7 +323,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -333,7 +333,7 @@ mod wit_world {
 
             display_like_debug!(StreamError_LastOperationFailed);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -382,7 +382,7 @@ mod wit_world {
                 })
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[pyo3(frozen, get_all, str)]
             #[derive(Debug, Clone)]
             struct DnsErrorPayload {
@@ -401,7 +401,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -409,7 +409,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_DnsTimeout);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -419,7 +419,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_DnsError);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -427,7 +427,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_DestinationNotFound);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -435,7 +435,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_DestinationUnavailable);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -443,7 +443,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_DestinationIpProhibited);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -451,7 +451,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_DestinationIpUnroutable);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -459,7 +459,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_ConnectionRefused);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -467,7 +467,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_ConnectionTerminated);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -475,7 +475,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_ConnectionTimeout);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -483,7 +483,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_ConnectionReadTimeout);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -491,7 +491,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_ConnectionWriteTimeout);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -499,7 +499,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_ConnectionLimitReached);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -507,7 +507,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_TlsProtocolError);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -515,7 +515,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_TlsCertificateError);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -525,7 +525,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_TlsAlertReceived);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -533,7 +533,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestDenied);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -541,7 +541,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestLengthRequired);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -551,7 +551,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestBodySize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -559,7 +559,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestMethodInvalid);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -567,7 +567,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestUriInvalid);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -575,7 +575,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestUriTooLong);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone, Copy)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -585,7 +585,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestHeaderSectionSize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -595,7 +595,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestHeaderSize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -605,7 +605,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestTrailerSectionSize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -615,7 +615,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpRequestTrailerSize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -623,7 +623,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseIncomplete);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -633,7 +633,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseHeaderSectionSize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -643,7 +643,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseHeaderSize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -653,7 +653,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseBodySize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -663,7 +663,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseTrailerSectionSize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -673,7 +673,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseTrailerSize);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -683,7 +683,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseTransferCoding);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -693,7 +693,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseContentCoding);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -701,7 +701,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpResponseTimeout);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -709,7 +709,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpUpgradeFailed);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -717,7 +717,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_HttpProtocolError);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -725,7 +725,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_LoopDetected);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -733,7 +733,7 @@ mod wit_world {
 
             display_like_debug!(ErrorCode_ConfigurationError);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             #[expect(non_camel_case_types)]
@@ -942,7 +942,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             struct Fields {
                 inner: Option<wasip2::http::types::Fields>,
             }
@@ -989,7 +989,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone)]
             #[pyo3(frozen, get_all, str)]
             struct FieldSizePayload {
@@ -1008,7 +1008,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             pub(crate) struct FutureIncomingResponse {
                 pub(crate) inner: Option<wasip2::http::types::FutureIncomingResponse>,
             }
@@ -1064,13 +1064,13 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             struct FutureTrailers {
                 #[expect(dead_code)]
                 inner: wasip2::http::types::FutureTrailers,
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1078,7 +1078,7 @@ mod wit_world {
 
             display_like_debug!(HeaderError_InvalidSyntax);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1086,7 +1086,7 @@ mod wit_world {
 
             display_like_debug!(HeaderError_Forbidden);
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1120,7 +1120,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug)]
             struct IncomingBody {
                 inner: Option<wasip2::http::types::IncomingBody>,
@@ -1161,7 +1161,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug)]
             struct IncomingResponse {
                 inner: wasip2::http::types::IncomingResponse,
@@ -1185,7 +1185,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1201,7 +1201,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1217,7 +1217,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1233,7 +1233,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1249,7 +1249,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1265,7 +1265,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1281,7 +1281,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1297,7 +1297,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1313,7 +1313,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone, Copy)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1329,7 +1329,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Default, Clone)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1388,7 +1388,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             struct OutgoingBody {
                 inner: Option<wasip2::http::types::OutgoingBody>,
             }
@@ -1420,7 +1420,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             pub(crate) struct OutgoingRequest {
                 pub(crate) inner: Option<wasip2::http::types::OutgoingRequest>,
             }
@@ -1473,7 +1473,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             pub(crate) struct RequestOptions {
                 pub(crate) inner: Option<wasip2::http::types::RequestOptions>,
             }
@@ -1499,7 +1499,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1515,7 +1515,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1531,7 +1531,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, str)]
             #[expect(non_camel_case_types)]
@@ -1569,7 +1569,7 @@ mod wit_world {
                 }
             }
 
-            #[pyclass]
+            #[pyclass(skip_from_py_object)]
             #[derive(Debug, Clone)]
             #[pyo3(frozen, get_all, str)]
             struct TlsAlertReceivedPayload {
@@ -1605,7 +1605,7 @@ mod wit_world {
             })
         }
 
-        #[pyclass]
+        #[pyclass(skip_from_py_object)]
         #[derive(Debug)]
         #[pyo3(frozen, get_all, name = "Ok", str)]
         pub(crate) struct OkWrapper {
@@ -1622,7 +1622,7 @@ mod wit_world {
             }
         }
 
-        #[pyclass]
+        #[pyclass(skip_from_py_object)]
         #[derive(Debug)]
         #[pyo3(extends = PyValueError, frozen, get_all, name = "Err", str)]
         pub(crate) struct ErrWrapper {
