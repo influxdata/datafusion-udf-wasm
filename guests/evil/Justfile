@@ -1,5 +1,17 @@
+WASI_SDK_DIR := source_directory() / ".." / "python" / "downloads" / "wasi-sdk"
+
+# The WASM build compiles C code, for example `zstd-sys` (DataFusion enables zstd in `arrow-ipc`).
+# The system C compiler has no WASI headers, thus use the WASI SDK. The Python guest downloads it.
+export CC_wasm32_wasip2 := WASI_SDK_DIR / "bin" / "clang"
+export AR_wasm32_wasip2 := WASI_SDK_DIR / "bin" / "llvm-ar"
+
+# download WASI SDK (shared with the Python guest)
 [private]
-build profile:
+download-wasi-sdk:
+    @just --justfile {{ source_directory() / ".." / "python" / "Justfile" }} download-wasi-sdk
+
+[private]
+build profile: download-wasi-sdk
     @echo ::group::guests::evil::build-{{profile}}
     cargo build --target=wasm32-wasip2 --profile={{replace(profile, "debug", "dev")}}
     @echo ::endgroup::
