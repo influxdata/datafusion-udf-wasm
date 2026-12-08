@@ -47,15 +47,15 @@ target-lexicon = { version = "0.13", default-features = false }
 tokio = { version = "1.49.0", default-features = false }
 uuid = { version = "1.20.0", default-features = false, features = ["v4"] }
 wasip2 = { version = "1" }
-wasmtime = { version = "48.0.6", default-features = false, features = [
+wasmtime = { version = "48.0.11", default-features = false, features = [
   "async",
 ] }
-wasmtime-wasi = { version = "48.0.6", default-features = false }
-wasmtime-wasi-http = { version = "48.0.6", default-features = false, features = [
+wasmtime-wasi = { version = "48.0.11", default-features = false }
+wasmtime-wasi-http = { version = "48.0.11", default-features = false, features = [
   "default-send-request",
   "p2"
 ] }
-wasmtime-wasi-io = { version = "48.0.6", default-features = false }
+wasmtime-wasi-io = { version = "48.0.11", default-features = false }
 wit-bindgen = { version = "0.51", default-features = false, features = [
   "macros"
 ] }
