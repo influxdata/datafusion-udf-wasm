@@ -54,7 +54,7 @@ tokio-rustls = { version = "0.26.4", default-features = false, features = ["ring
 uuid = { version = "1.23.3", default-features = false, features = ["v4"] }
 wasip2 = { version = "2" }
 wasmtime = {
-  version = "50.0.4",
+  version = "51.0.1",
   default-features = false,
   features = [
     "async",
@@ -62,7 +62,7 @@ wasmtime = {
 }
 wasmtime-wasi = { version = "51.0.1", default-features = false }
 wasmtime-wasi-http = {
-  version = "50.0.4",
+  version = "51.0.1",
   default-features = false,
   features = [
     "p2",
