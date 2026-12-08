@@ -543,7 +543,7 @@ async fn serve_tls_conn(
 /// See <https://github.com/seanmonstar/reqwest/issues/2924>.
 fn set_crypto_provider() {
     if rustls::crypto::CryptoProvider::get_default().is_none() {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     }
 }
 
