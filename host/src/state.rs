@@ -116,10 +116,15 @@ impl WasiHttpHooks for WasiStateHooks {
 
             default_send_request(request, options)
                 .await
-                .map(|(response, fut)| {
+                .map(|(response, io)| {
+                    // `io` drives the connection after the response headers arrive (for example, it reads the
+                    // body). `wasmtime-wasi-http` spawns it on the runtime of the caller, which is not the I/O
+                    // runtime. Hence we spawn it here: this task runs on the I/O runtime, so the new task does too.
+                    // Wasmtime drops the handle when the guest drops the response body, and that aborts the task.
+                    let io = wasmtime_wasi::runtime::spawn(io);
                     (
                         response.map(WasiBody::new),
-                        Box::new(fut) as Box<dyn Future<Output = _> + Send>,
+                        Box::new(io) as Box<dyn Future<Output = _> + Send>,
                     )
                 })
         })) as _
