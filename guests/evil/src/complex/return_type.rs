@@ -26,10 +26,6 @@ impl ReturnTypeUDF {
 }
 
 impl ScalarUDFImpl for ReturnTypeUDF {
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.name
     }
@@ -110,7 +106,7 @@ pub(crate) fn udfs(_source: String) -> DataFusionResult<Vec<Arc<dyn ScalarUDFImp
                 Field::new("f", DataType::Int64, true).with_metadata(
                     (0..=max_complexity)
                         .map(|idx| (idx.to_string(), "value".to_owned()))
-                        .collect(),
+                        .collect::<HashMap<_, _>>(),
                 ),
             )),
         )),

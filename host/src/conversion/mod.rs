@@ -1,9 +1,9 @@
 //! Conversion routes from/to [WIT types](crate::bindings).
-use std::{collections::HashMap, sync::Arc};
+use std::sync::Arc;
 
 use arrow::{
     array::ArrayRef,
-    datatypes::{DataType, Field, IntervalUnit, TimeUnit, UnionFields, UnionMode},
+    datatypes::{DataType, Field, IntervalUnit, Metadata, TimeUnit, UnionFields, UnionMode},
 };
 use datafusion_common::{
     DataFusionError, ScalarValue, config::ConfigOptions, error::Result as DataFusionResult,
@@ -216,10 +216,7 @@ fn check_field(field: &Field, token: &limits::ComplexityToken) -> datafusion_com
 }
 
 /// Check metadata complexity.
-fn check_metadata(
-    md: &HashMap<String, String>,
-    token: &limits::ComplexityToken,
-) -> datafusion_common::Result<()> {
+fn check_metadata(md: &Metadata, token: &limits::ComplexityToken) -> datafusion_common::Result<()> {
     let token = token.sub()?;
 
     for (k, v) in md {

@@ -11,7 +11,7 @@ use arrow::{
     datatypes::{DataType, Field, Schema},
     error::ArrowError,
     ipc::{
-        convert::{IpcSchemaEncoder, fb_to_schema},
+        convert::{IpcSchemaEncoder, try_fb_to_schema},
         reader::StreamReader,
         root_as_schema,
         writer::StreamWriter,
@@ -91,7 +91,7 @@ pub fn datatype2bytes(dt: DataType) -> Vec<u8> {
 pub fn bytes2datatype(bytes: &[u8]) -> Result<DataType, ArrowError> {
     let ipc_schema =
         root_as_schema(bytes).map_err(|e| ArrowError::InvalidArgumentError(e.to_string()))?;
-    let schema = fb_to_schema(ipc_schema);
+    let schema = try_fb_to_schema(ipc_schema)?;
     if schema.fields().len() != 1 {
         return Err(ArrowError::InvalidArgumentError(
             "Invalid schema".to_owned(),
