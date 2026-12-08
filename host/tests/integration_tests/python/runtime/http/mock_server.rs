@@ -543,6 +543,10 @@ async fn serve_tls_conn(
 /// See <https://github.com/seanmonstar/reqwest/issues/2924>.
 fn set_crypto_provider() {
     if rustls::crypto::CryptoProvider::get_default().is_none() {
+        #[expect(
+            deprecated,
+            reason = "rustls 0.23.48 deprecates the ring provider because it has no post-quantum key exchange"
+        )]
         let _ = rustls::crypto::ring::default_provider().install_default();
     }
 }
