@@ -39,6 +39,11 @@ export PYTHON_SDK_DIR := DOWNLOADS_DIR / "python-sdk"
 BUILD_PYTHON_SDK_DIR := DOWNLOADS_DIR / "build-python-sdk"
 
 WASI_SYSROOT := WASI_SDK_DIR / "share" / "wasi-sysroot"
+
+# The WASM build compiles C code, for example `zstd-sys` (DataFusion enables zstd in `arrow-ipc`).
+# The system C compiler has no WASI headers, thus use the WASI SDK.
+export CC_wasm32_wasip2 := WASI_SDK_DIR / "bin" / "clang"
+export AR_wasm32_wasip2 := WASI_SDK_DIR / "bin" / "llvm-ar"
 WASI_ADAPTER := DOWNLOADS_DIR / "wasi_snapshot_preview1.reactor.wasm"
 
 export PYO3_CONFIG_FILE := DOWNLOADS_DIR / "pyo3-config.txt"
@@ -277,7 +282,7 @@ nightly-rust-toolchain:
 #
 # This results in a static library.
 [private]
-build-lib profile: download-python-sdk python-site-packages pyo3-config nightly-rust-toolchain
+build-lib profile: download-python-sdk download-wasi-sdk python-site-packages pyo3-config nightly-rust-toolchain
     #!/usr/bin/env bash
     set -euo pipefail
 

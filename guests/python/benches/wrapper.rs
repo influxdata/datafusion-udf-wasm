@@ -18,7 +18,7 @@ use arrow::{
     array::Int64Array,
     datatypes::{DataType, Field},
 };
-use datafusion_common::config::ConfigOptions;
+use datafusion_common::config::{ConfigNonZeroUsize, ConfigOptions};
 use datafusion_expr::{ColumnarValue, ScalarFunctionArgs, ScalarUDFImpl};
 use gungraun::{LibraryBenchmarkConfig, library_benchmark, library_benchmark_group, main};
 
@@ -35,7 +35,8 @@ struct SetupLeftovers {
 impl Setup {
     fn new(batch_size: usize, num_batches: usize) -> Self {
         let mut config_options = ConfigOptions::default();
-        config_options.execution.batch_size = batch_size;
+        config_options.execution.batch_size =
+            ConfigNonZeroUsize::try_new(batch_size).expect("batch size must not be zero");
         let config_options = Arc::new(config_options);
 
         let udf = datafusion_udf_wasm_python::udfs(

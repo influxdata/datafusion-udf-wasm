@@ -85,7 +85,7 @@ use arrow::{
 use datafusion_common::{
     Result as DataFusionResult,
     cast::{as_int64_array, as_string_array},
-    config::ConfigOptions,
+    config::{ConfigNonZeroUsize, ConfigOptions},
 };
 use datafusion_execution::memory_pool::UnboundedMemoryPool;
 use datafusion_expr::{
@@ -115,10 +115,6 @@ impl Default for AddOne {
 }
 
 impl ScalarUDFImpl for AddOne {
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "add_one"
     }
@@ -184,10 +180,6 @@ impl Default for SubStr {
 }
 
 impl ScalarUDFImpl for SubStr {
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "sub_str"
     }
@@ -299,7 +291,8 @@ struct SetupLeftovers {
 impl Setup {
     fn new(payload: Payload, mode: Mode, batch_size: usize, num_batches: usize) -> Self {
         let mut config_options = ConfigOptions::default();
-        config_options.execution.batch_size = batch_size;
+        config_options.execution.batch_size =
+            ConfigNonZeroUsize::try_new(batch_size).expect("batch size must not be zero");
         let config_options = Arc::new(config_options);
 
         let rt = tokio::runtime::Builder::new_current_thread()

@@ -204,7 +204,7 @@ async fn test_stderr_is_included_in_mem() {
 
     insta::assert_snapshot!(
         err,
-        @"Resources exhausted: Failed to allocate additional 9.5 MB for WASM UDF resources with 0.0 B already allocated for this reservation - 9.5 MB remain available for the total pool"
+        @"Resources exhausted: Failed to allocate additional 9.5 MB for WASM UDF resources with 0.0 B already allocated for this reservation - 9.5 MB remain available for the total memory pool: greedy(used: 0.0 B, pool_size: 9.5 MB)"
     );
 }
 

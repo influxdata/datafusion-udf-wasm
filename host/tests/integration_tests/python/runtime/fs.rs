@@ -289,7 +289,7 @@ async fn test_limit_inodes() {
 
     stderr:
 
-    thread '<unnamed>' (1) panicked at guests/python/src/lib.rs:328:27:
+    thread '<unnamed>' (1) panicked at guests/python/src/lib.rs:323:27:
     cannot prepare root filesystem for Python: Custom { kind: Other, error: Execution("I/O error (os error 29)") }
     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 

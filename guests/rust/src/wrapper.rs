@@ -5,7 +5,7 @@
 use std::sync::Arc;
 
 use crate::bindings::exports::datafusion_udf_wasm::udf::types as wit_types;
-use arrow::datatypes::{DataType, Field};
+use arrow::datatypes::{DataType, Field, Metadata};
 use datafusion_common::config::ConfigOptions;
 use datafusion_expr::ScalarUDFImpl;
 
@@ -36,7 +36,7 @@ impl wit_types::GuestField for FieldWrapper {
         let field = Arc::new(
             Field::new(name, data_type.try_into()?, nullable)
                 .with_dict_is_ordered(dict_is_ordered)
-                .with_metadata(metadata.into_iter().collect()),
+                .with_metadata(metadata.into_iter().collect::<Metadata>()),
         );
         Ok(wit_types::Field::new(Self(field)))
     }
