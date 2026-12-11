@@ -74,7 +74,7 @@ impl WasiHttpHooksImpl {
 
         // https://github.com/seanmonstar/reqwest/issues/2924
         if rustls::crypto::CryptoProvider::get_default().is_none() {
-            let _ = rustls::crypto::ring::default_provider().install_default();
+            let _ = crypto_provider().install_default();
         }
 
         let client_builder = reqwest::Client::builder()
@@ -268,6 +268,15 @@ fn assemble_response(
         .map_err(|e| WasiHttpError::InternalError(Some(e.to_string())))
 }
 
+/// TLS crypto provider for outgoing HTTP requests.
+///
+/// The host installs this provider as the process default if the application did not install one.
+/// It uses `aws-lc-rs` and offers the hybrid post-quantum key exchange `X25519MLKEM768` first.
+/// The classical groups stay available as a fallback for servers without post-quantum support.
+fn crypto_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::aws_lc_rs::default_provider()
+}
+
 /// Map [`reqwest::Error`] to [`WasiHttpError`].
 fn map_reqwest_err(e: reqwest::Error) -> WasiHttpError {
     // known "internal" case
@@ -362,5 +371,23 @@ where
                 return None;
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use rustls::NamedGroup;
+
+    use super::*;
+
+    #[test]
+    fn test_crypto_provider_prefers_post_quantum() {
+        let groups = crypto_provider()
+            .kx_groups
+            .iter()
+            .map(|group| group.name())
+            .collect::<Vec<_>>();
+        assert_eq!(groups.first(), Some(&NamedGroup::X25519MLKEM768));
+        assert!(groups.contains(&NamedGroup::X25519));
     }
 }
