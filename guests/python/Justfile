@@ -91,8 +91,8 @@ download-python-sdk:
         --retry 5 \
         "{{BUILD_PYTHON_SDK_URL}}"
 
-    echo "{{SHA256_PYTHON_SDK}} python-sdk.zip" | sha256sum -c
-    echo "{{SHA256_PYTHON_SDK_BUILD}} build-python-sdk.zip" | sha256sum -c
+    echo "{{SHA256_PYTHON_SDK}} python-sdk.zip" | sha256sum -c -
+    echo "{{SHA256_PYTHON_SDK_BUILD}} build-python-sdk.zip" | sha256sum -c -
 
     unzip -d python-sdk python-sdk.zip
     unzip -d build-python-sdk build-python-sdk.zip
@@ -174,7 +174,7 @@ download-wasi-sdk:
         --retry 5 \
         "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-{{WASI_SDK_VERSION_MAJOR}}/{{WASI_SDK_NAME}}.tar.gz"
 
-    echo "{{SHA256_WASI_SDK}} wasi-sdk.tar.gz" | sha256sum -c
+    echo "{{SHA256_WASI_SDK}} wasi-sdk.tar.gz" | sha256sum -c -
     tar xf wasi-sdk.tar.gz
     mv {{WASI_SDK_NAME}} wasi-sdk
 
@@ -212,7 +212,7 @@ download-wasi-adapter:
         --retry 5 \
         "https://github.com/bytecodealliance/wasmtime/releases/download/v43.0.0/wasi_snapshot_preview1.reactor.wasm"
 
-    echo "{{SHA256_WASI_ADAPTER}} wasi_snapshot_preview1.reactor.wasm.candidate" | sha256sum -c
+    echo "{{SHA256_WASI_ADAPTER}} wasi_snapshot_preview1.reactor.wasm.candidate" | sha256sum -c -
     mv wasi_snapshot_preview1.reactor.wasm.candidate wasi_snapshot_preview1.reactor.wasm
 
     set +x
